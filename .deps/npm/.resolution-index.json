@@ -1,0 +1,10 @@
+{
+  "StudentManager.sol": {
+    "__sources__": {
+      "StudentManager.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract StudentManager {\r\n\r\n    struct Student {\r\n        uint id;\r\n        string name;\r\n        uint age;\r\n        string department;\r\n    }\r\n\r\n    mapping(uint => Student) private students;\r\n    mapping(uint => bool) private exists;\r\n\r\n    event StudentAdded(uint id, string name, uint age, string department);\r\n    event StudentUpdated(uint id, string name, uint age, string department);\r\n\r\n    modifier studentExists(uint _id) {\r\n        require(exists[_id], \"Student does not exist\");\r\n        _;\r\n    }\r\n\r\n    // Add a new student\r\n    function addStudent(\r\n        uint _id,\r\n        string memory _name,\r\n        uint _age,\r\n        string memory _department\r\n    ) public {\r\n        require(!exists[_id], \"Student already exists\");\r\n\r\n        students[_id] = Student(_id, _name, _age, _department);\r\n        exists[_id] = true;\r\n\r\n        emit StudentAdded(_id, _name, _age, _department);\r\n    }\r\n\r\n    // Update an existing student\r\n    function updateStudent(\r\n        uint _id,\r\n        string memory _name,\r\n        uint _age,\r\n        string memory _department\r\n    ) public studentExists(_id) {\r\n        students[_id].name = _name;\r\n        students[_id].age = _age;\r\n        students[_id].department = _department;\r\n\r\n        emit StudentUpdated(_id, _name, _age, _department);\r\n    }\r\n\r\n    // Retrieve a student's data\r\n    function getStudent(uint _id)\r\n        public\r\n        view\r\n        studentExists(_id)\r\n        returns (uint, string memory, uint, string memory)\r\n    {\r\n        Student memory s = students[_id];\r\n        return (s.id, s.name, s.age, s.department);\r\n    }\r\n}",
+        "file": "StudentManager.sol"
+      }
+    }
+  }
+}
